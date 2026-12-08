@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Andina Inmuebles</title>
+<meta name="description" content="Propuesta de página web de Nova Andina, institución financiera: landing con catálogo de terrenos, casas y mobiliario, filtro, ficha de producto y simulador de cuotas. Azul y amarillo, fotos de los Andes, animaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE sitio comercial, cercano y sólido
+   IDEA la curva dorada que sube, del banner de la marca
+   PICTURE el valle andino a pantalla completa
+   COLOUR azul #01418f, azul noche #012a5e, amarillo #f4b333, blanco. TYPE Montserrat
+   LAYOUT foto a sangre con título en el cielo; en móvil, título arriba y casas abajo */
+:root{color-scheme:light;--az:#01418f;--no:#012a5e;--am:#f4b333;--ink:#10233f;--ln:#cdd9e8;--cl:#e6f0fa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(29px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:var(--no);text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(20px,3vw)}
+.band{padding-block:clamp(56px,7vw,104px)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:0;border-radius:10px;font-weight:700;text-decoration:none;cursor:pointer;background:var(--am);color:var(--no);transition:transform .2s,background .2s}
+.bt:hover{transform:translateY(-3px);background:#ffc552}.bt:active{transform:none}
+.js .rv{opacity:0;transform:translateY(36px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fff;transition:box-shadow .3s}
+.top.s{box-shadow:0 2px 14px #012a5e26}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;transition:min-height .3s}
+.top.s .w{min-height:64px}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--az);line-height:1.15;font-weight:600;font-size:13px}
+.lg img{width:78px;height:52px;transition:.3s}.top.s .lg img{width:60px;height:40px}
+.lg b{display:block;font-size:20px;font-weight:800;white-space:nowrap}
+.nv{display:flex;align-items:center;gap:30px}
+.nv a:not(.bt){color:var(--az);text-decoration:none;font-weight:600;padding:12px 0;background:linear-gradient(var(--am),var(--am)) 0 90%/0 3px no-repeat;transition:background-size .3s}
+.nv a:not(.bt):hover{background-size:100% 3px}
+.nv .bt{background:var(--az);color:#fff}
+.mn{display:none;width:48px;height:48px;border:0;background:none;padding:12px;cursor:pointer}
+.mn i{display:block;height:3px;border-radius:2px;background:var(--az);margin:4px 0;transition:.25s}
+@media(max-width:800px){
+.top .w{min-height:68px}.lg img{width:63px;height:42px}.lg b{font-size:18px}.mn{display:block}
+.nv{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:0 20px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s,padding .35s,visibility .35s}
+.nv.o{max-height:360px;padding:8px 20px 24px;visibility:visible;box-shadow:0 14px 20px #012a5e26}
+.nv a:not(.bt){border-bottom:1px solid var(--ln);background:none}.nv .bt{margin-top:16px}
+.mn[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}.mn[aria-expanded=true] i:nth-child(2){opacity:0}.mn[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}}
+</style>
+<header class="top"><div class="w">
+<a class="lg" href="#inicio"><img src="img/logo.png" alt=""><span><b>NOVA ANDINA</b>Institución Financiera</span></a>
+<button class="mn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+<nav class="nv" id="nav"><a href="#catalogo">Catálogo</a><a href="#simulador">Simulador</a><a href="#pasos">Cómo comprar</a><a class="bt" href="#contacto">Contacto</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:min(86svh,820px);overflow:hidden;color:#fff;background:var(--no)}
+.hero>img{position:absolute;inset:-4% 0 0;width:100%;height:112%;object-fit:cover;object-position:80% 100%;animation:ken 16s ease-out both;transform-origin:75% 45%}
+@keyframes ken{from{scale:1.14}to{scale:1}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#012a5ee0,#012a5e99 38%,#012a5e00 68%)}
+.hero .w{position:relative;z-index:2;padding-block:clamp(48px,9vh,110px) 200px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.03;font-weight:800;letter-spacing:-.03em;max-width:10.5em}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 b{display:block;font-weight:800;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span+span b{animation-delay:.14s}
+@keyframes up{from{transform:translateY(110%)}}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:27em;margin:20px 0 30px;animation:fd .8s .5s both}
+.act{display:flex;flex-wrap:wrap;gap:12px;animation:fd .8s .7s both}
+.act .g{background:#fff;color:var(--az)}
+@keyframes fd{from{opacity:0;transform:translateY(20px)}}
+.sw{position:absolute;z-index:2;left:0;bottom:-1px;width:100%;height:clamp(70px,11vw,150px)}
+.sw .l{stroke-dasharray:1;animation:dr 2s .3s ease-out both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:800px){.hero{min-height:max(690px,88svh)}.hero h1{font-size:min(8.2vw,56px)}.hero::before{background:linear-gradient(#012a5e 30%,#012a5e00 58%)}.hero>img{inset:auto 0 0;height:66%;object-position:76% 100%}.hero .w{padding-top:44px}.act{gap:10px}.act .bt{flex:1 1 auto;padding:0 12px}}
+</style>
+<section class="hero" id="inicio"><img id="hi" src="img/portada.jpg" alt="Terreno y casas frente a un volcán nevado de los Andes">
+<div class="w"><h1><span><b>Tu terreno y tu casa,</b></span><span><b>a tu alcance</b></span></h1><p>Elige en nuestro catálogo y págalo en cuotas con un crédito de Nova Andina.</p><div class="act"><a class="bt" href="#catalogo">Ver catálogo</a><a class="bt g" href="#simulador">Calcular mi cuota</a></div></div>
+<svg class="sw" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C330 10 620 150 960 112S1320 60 1440 22V150H0Z" fill="#01418f"/><path class="l" pathLength="1" d="M0 92C330 10 620 150 960 112S1320 60 1440 22" fill="none" stroke="#f4b333" stroke-width="12"/></svg></section>
+
+<style>
+.sv{background:var(--az);color:#fff;padding-block:28px 52px}
+.sv .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.sv div div{display:flex;gap:16px;align-items:center}
+.sv svg{flex:none;width:58px;height:58px;background:var(--am);border-radius:50%;padding:13px;fill:none;stroke:var(--no);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{font-size:19px;font-weight:700;line-height:1.3}
+@media(max-width:800px){.sv .w{grid-template-columns:1fr;gap:22px}}
+</style>
+<section class="sv"><div class="w">
+<div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v11M8 10l4 4 4-4"/></svg><span><h3>Ahorros</h3>Junta poco a poco tu entrada.</span></div>
+<div class="rv" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v13H2zM2 11h20M6 15h4"/></svg><span><h3>Créditos</h3>Para terreno, vivienda y hogar.</span></div>
+<div class="rv" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-5M12 21v-9M18 21V9M4 11l6-6 3 3 7-6"/></svg><span><h3>Inversiones</h3>Haz crecer tu dinero con un plan.</span></div>
+</div></section>
+
+<style>
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:32px}
+.hd small{display:block;font-size:14px;color:#4a5c75;margin-top:8px}
+.tb{display:flex;flex-wrap:wrap;gap:8px}
+.tb button{min-height:46px;padding:0 20px;border:2px solid var(--az);border-radius:10px;background:#fff;color:var(--az);font-weight:700;cursor:pointer;transition:.2s}
+.tb button:hover{background:var(--cl)}.tb button[aria-pressed=true]{background:var(--az);color:#fff}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cd{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--ln);transition:translate .35s,box-shadow .35s}
+.cd:hover{translate:0 -6px;box-shadow:0 16px 30px #012a5e24}
+.ph{aspect-ratio:4/3;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
+.cd:hover .ph img{scale:1.08}
+.tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tx h3{font-size:21px;font-weight:700;color:var(--no);line-height:1.25}.tx p{flex:1}
+.pr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.pr b{font-size:27px;font-weight:800;color:var(--az);line-height:1.1}
+.pr .bt{min-height:46px;padding:0 20px}
+.gr.pop .cd{animation:pop .5s both;animation-delay:calc(var(--i)*55ms)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+@media(max-width:960px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(max-width:600px){.gr{grid-template-columns:1fr}.tb button{flex:1 1 40%}}
+</style>
+<section class="band" id="catalogo"><div class="w"><div class="hd rv"><div><h2>Encuentra el tuyo</h2><small>Productos y precios de ejemplo</small></div><div class="tb" id="tb"></div></div><div class="gr" id="gr"></div></div></section>
+
+<style>
+.vw{position:relative;overflow:hidden;background:var(--no);color:#fff;min-height:clamp(480px,82vh,760px);display:flex;align-items:end}
+.vw>img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:70% 8%}
+.vw::after{content:"";position:absolute;inset:0;background:linear-gradient(#012a5e00 45%,#012a5ef2)}
+.vw .w{position:relative;z-index:1;width:100%;padding-block:200px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.vw h2{color:#fff}.vw p{font-size:18px;margin-top:10px;max-width:34em}
+</style>
+<section class="vw"><img data-px src="img/lote-con-vista.jpg" alt="Lote en una loma con vista al valle y al volcán al atardecer"><div class="w"><div class="rv"><h2>Un lote con el volcán de frente</h2><p>500 m² en loma suave, con vista abierta a todo el valle.</p></div><button class="bt rv" data-open="2" style="--i:1">Ver este lote</button></div></section>
+
+<style>
+.sm{background:var(--cl)}
+.sm .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.fl{display:grid;gap:14px;margin-top:26px}
+.fl label{display:flex;justify-content:space-between;gap:12px}.fl output{font-weight:800;color:var(--az);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--az) var(--p,50%),#b9cde4 var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--am);border:4px solid #fff;box-shadow:0 2px 6px #012a5e66}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#b9cde4}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--az)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--am);border:4px solid #fff}
+.rs{background:var(--az);color:#fff;border-radius:20px;padding:clamp(26px,4vw,48px)}
+.rs strong{display:block;font-size:clamp(52px,7vw,88px);line-height:1.1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.br{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#5f8fc9;margin:20px 0 14px}.br i{background:var(--am);transition:width .35s}
+.rs dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin:0}.rs dd{margin:0;font-weight:800;font-size:22px}
+.rs small{display:block;font-size:14px;margin-top:18px;color:#dbe8f7}
+@media(max-width:700px){.sm .w{grid-template-columns:1fr}}
+</style>
+<section class="band sm" id="simulador"><div class="w"><div class="rv"><h2>Calcula tu cuota</h2><div class="fl">
+<div><label for="sp">Precio <output id="op"></output></label><input id="sp" type="range" min="500" max="100000" step="10" value="25000"></div>
+<div><label for="se">Entrada <output id="oe"></output></label><input id="se" type="range" min="0" max="60" step="5" value="20"></div>
+<div><label for="sa">Plazo <output id="oa"></output></label><input id="sa" type="range" min="1" max="15" step="1" value="10"></div></div></div>
+<div class="rs rv" style="--i:1">Tu cuota mensual aproximada<strong id="cu"></strong><div class="br"><i id="bi"></i></div><dl><div><dt>Pagas de entrada</dt><dd id="en"></dd></div><div><dt>Te financiamos</dt><dd id="fi"></dd></div></dl><small>Ejemplo con una tasa anual del 12 %. La tasa real la define la institución.</small></div></div></section>
+
+<style>
+.st ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;position:relative}
+.st ol::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:var(--am);transform-origin:0 0}
+.js .st ol::before{scale:0 1}.js .st ol.in::before{scale:1 1;transition:scale 1.4s .2s}
+.st li{position:relative}
+.st li>b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--az);color:#fff;font-size:24px;font-weight:800;box-shadow:0 0 0 8px #fff}
+.st h3{font-size:22px;font-weight:700;color:var(--no);margin:18px 0 4px}
+@media(prefers-reduced-motion:reduce){.js .st ol::before{scale:1}}
+@media(max-width:700px){.st ol{grid-template-columns:1fr;gap:28px}.st ol::before{top:0;bottom:60px;left:27px;right:auto;width:4px;height:auto}.js .st ol::before{scale:1 0}.js .st ol.in::before{scale:1 1}.st li{padding-left:84px;min-height:60px}.st li>b{position:absolute;left:0;top:0}.st h3{margin-top:0}}
+</style>
+<section class="band st" id="pasos"><div class="w"><h2 class="rv">Así de simple es comprar</h2><ol class="ob"><li class="rv"><b>1</b><h3>Elige</h3><p>Busca en el catálogo el terreno, la casa o los muebles que quieres.</p></li><li class="rv" style="--i:2"><b>2</b><h3>Visita</h3><p>Agenda con un asesor y conócelo en persona.</p></li><li class="rv" style="--i:4"><b>3</b><h3>Financia</h3><p>Solicita tu crédito y acuerda una cuota que puedas pagar.</p></li></ol></div></section>
+
+<style>
+.ct{background:var(--am)}.ct .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.ct p{font-size:18px;margin-top:8px}.ct .bt{background:var(--no);color:#fff;min-height:58px}
+.ft{background:var(--no);color:#fff;padding-block:52px 32px}
+.ft .w{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.ft a{color:#fff;display:block;padding:5px 0;text-decoration:none}.ft a:hover{text-decoration:underline}
+.ft .ch{background:#fff;border-radius:12px;padding:12px 16px;display:inline-block;margin-bottom:14px}
+.ft small{grid-column:1/-1;font-size:14px;color:#cfe0f5;border-top:1px solid #ffffff40;padding-top:20px}
+@media(max-width:700px){.ft .w{grid-template-columns:1fr 1fr}.ft .w>:first-child{grid-column:1/-1}}
+dialog{border:0;padding:0;border-radius:20px;width:min(900px,calc(100% - 32px));max-height:calc(100dvh - 32px);color:var(--ink);overflow:auto}
+dialog[open]{animation:pop .35s}dialog::backdrop{background:#012a5ecc}
+.dg{display:grid;grid-template-columns:1.15fr 1fr}.dg>img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.dg>div{padding:64px 30px 30px;display:flex;flex-direction:column;gap:10px}
+.dg h2{font-size:32px}.dg b{font-size:34px;font-weight:800;color:var(--az);line-height:1.2}
+.dg .o{background:var(--az);color:#fff}
+.x{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--az);font-size:26px;line-height:1;cursor:pointer;z-index:1}
+@media(max-width:700px){.dg{grid-template-columns:1fr}.dg>img{min-height:0;height:auto;aspect-ratio:4/3}.dg>div{padding:22px}}
+.ts{position:fixed;left:50%;bottom:24px;z-index:40;translate:-50% 150%;background:var(--no);color:#fff;border:2px solid var(--am);border-radius:12px;padding:14px 20px;width:max-content;max-width:calc(100% - 32px);transition:translate .4s;visibility:hidden}
+.ts.o{translate:-50% 0;visibility:visible}
+</style>
+<section class="band ct" id="contacto"><div class="w"><div class="rv"><h2>¿Ya encontraste el tuyo?</h2><p>Un asesor te ayuda con la visita y con el crédito.</p></div><button class="bt rv" data-wa="Hola, quiero información sobre el catálogo">Escribir por WhatsApp</button></div></section>
+<footer class="ft"><div class="w"><div><span class="ch"><img src="img/logo.png" alt="Nova Andina" width="84" height="56"></span><p>Nova Andina, Institución Financiera<br>Ahorros, Créditos e Inversiones</p></div><div><b>Catálogo</b><a href="#catalogo" data-f="Terrenos">Terrenos</a><a href="#catalogo" data-f="Casas">Casas</a><a href="#catalogo" data-f="Mobiliario">Mobiliario</a></div><div><b>Contacto</b><a href="#contacto">WhatsApp</a><a href="#simulador">Simulador</a><a href="#pasos">Cómo comprar</a></div><small>Propuesta de diseño. Los productos, precios y la tasa son ejemplos; las imágenes son ilustrativas.</small></div></footer>
+<dialog id="dl" aria-labelledby="dt"><button class="x" aria-label="Cerrar">×</button><div class="dg"><img id="di" alt=""><div><h2 id="dt"></h2><p id="dd"></p><b id="dp"></b><p id="dc"></p><button class="bt" id="dw">Me interesa</button><button class="bt o" id="ds">Calcular mi cuota</button></div></div></dialog>
+<div class="ts" id="ts" role="status"></div>
+<script>
+{
+// Pon aquí el número de WhatsApp con código de país, solo dígitos. Ejemplo: 593 + número
+const WHATSAPP='';
+// Catálogo: categoría, nombre, descripción, precio, imagen
+const P=[['Terrenos','Lote urbano','200 m², a pie de calle, con servicios básicos',18000,'img/lote-urbano.jpg'],
+['Terrenos','Terreno agrícola','1.200 m², suelo de cultivo y agua de riego',24000,'img/terreno-agricola.jpg'],
+['Terrenos','Lote con vista','500 m², loma suave con vista al volcán',32000,'img/lote-con-vista.jpg'],
+['Casas','Casa familiar','3 dormitorios, 2 baños, una planta con jardín',58000,'img/casa-familiar.jpg'],
+['Casas','Casa moderna','4 dormitorios, garaje y terraza, dos plantas',92000,'img/casa-moderna.svg'],
+['Casas','Casa de campo','2 dormitorios, jardín cercado de 800 m²',46000,'img/casa-de-campo.svg'],
+['Mobiliario','Juego de sala','Sofá de tres puestos con cojines',890,'img/juego-de-sala.svg'],
+['Mobiliario','Comedor','Mesa de madera y sillas tapizadas',760,'img/comedor.svg'],
+['Mobiliario','Dormitorio','Cama de dos plazas y dos veladores',980,'img/dormitorio.svg']];
+const $=i=>document.getElementById(i),all=s=>document.querySelectorAll(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const f=n=>'$'+Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'.');
+const quota=(p,e,a)=>{const x=p*(1-e/100);return x*.01/(1-Math.pow(1.01,-12*a))};
+let cat='Todo',shown=0,raf=0,tt=0;
+const list=anim=>{
+ $('tb').innerHTML=['Todo','Terrenos','Casas','Mobiliario'].map(c=>`<button aria-pressed="${c===cat}" data-f="${c}">${c}</button>`).join('');
+ $('gr').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat==='Todo'||p[0]===cat).map(([p,i],k)=>`<article class="cd ${anim?'':'rv'}" style="--i:${anim?k:k%3}"><div class="ph"><img src="${p[4]}" alt="${p[1]}"></div><div class="tx"><h3>${p[1]}</h3><p>${p[2]}</p><div class="pr"><b>${f(p[3])}</b><button class="bt" data-open="${i}" aria-label="Ver detalles de ${p[1]}">Ver detalles</button></div></div></article>`).join('');
+ $('gr').classList.toggle('pop',!!anim);
+};
+list();
+const calc=()=>{
+ const p=+$('sp').value,e=+$('se').value,a=+$('sa').value,q=quota(p,e,a),from=shown,t0=performance.now();
+ $('op').textContent=f(p);$('oe').textContent=e+' %';$('oa').textContent=a+(a===1?' año':' años');
+ $('en').textContent=f(p*e/100);$('fi').textContent=f(p*(1-e/100));$('bi').style.width=e+'%';
+ for(const r of all('input[type=range]'))r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
+ cancelAnimationFrame(raf);
+ const go=t=>{const k=calm?1:Math.max(0,Math.min(1,(t-t0)/450));shown=from+(q-from)*(1-(1-k)**3);$('cu').textContent=f(shown);if(k<1)raf=requestAnimationFrame(go)};
+ go(t0);raf=requestAnimationFrame(go);
+};
+calc();for(const r of all('input[type=range]'))r.addEventListener('input',calc);
+const toast=m=>{$('ts').textContent=m;$('ts').classList.add('o');clearTimeout(tt);tt=setTimeout(()=>$('ts').classList.remove('o'),3500)};
+const wa=m=>{if(WHATSAPP){const a=document.createElement('a');a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';a.click()}else{$('dl').close();toast('Diseño de muestra: aquí se abrirá el WhatsApp de Nova Andina')}};
+const menu=o=>{const b=document.querySelector('.mn');$('nav').classList.toggle('o',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+let cur=P[0];
+document.addEventListener('click',ev=>{
+ const t=ev.target,h=s=>t.closest(s);
+ if(h('.mn'))return menu(!$('nav').classList.contains('o'));
+ if(h('.nv a')||!h('.top'))menu(false);
+ const k=h('[data-f]');if(k){cat=k.dataset.f;list(true);document.querySelector('#tb [aria-pressed=true]').focus({preventScroll:true})}
+ const o=h('[data-open]');if(o){cur=P[+o.dataset.open];$('di').src=cur[4];$('di').alt=cur[1];$('dt').textContent=cur[1];$('dd').textContent=cur[2];$('dp').textContent=f(cur[3]);const a=cur[3]<2000?1:10;$('dc').textContent=`Desde ${f(quota(cur[3],20,a))} al mes a ${a===1?'1 año':a+' años'}, con 20 % de entrada y tasa de ejemplo del 12 %.`;$('dl').showModal()}
+ if(h('.x')||t===$('dl'))$('dl').close();
+ const w=h('[data-wa]');if(w)wa(w.dataset.wa);
+ if(h('#dw'))wa('Hola, me interesa: '+cur[1]);
+ if(h('#ds')){$('dl').close();$('sp').value=cur[3];$('sa').value=cur[3]<2000?1:10;$('se').value=20;calc();$('simulador').scrollIntoView()}
+});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+for(const e of all('.rv,.ob'))io.observe(e);
+const px=document.querySelector('[data-px]');
+const onS=()=>{document.querySelector('.top').classList.toggle('s',scrollY>30);if(calm)return;
+ if(scrollY<1000)$('hi').style.transform=`translateY(${scrollY*.12}px)`;
+ const r=px.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)px.style.transform=`translateY(${((r.top+r.height/2)/innerHeight-.5)*-r.height*.06}px)`};
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
